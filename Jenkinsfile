@@ -2,11 +2,16 @@
 pipeline {
     agent any
 
+    tools {
+        jdk 'JDK'
+        maven 'Maven'
+    }
+
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out code from GitHub'
+                echo 'Downloading code from GitHub'
                 checkout scm
             }
         }
@@ -32,7 +37,7 @@ pipeline {
         }
 
         failure {
-            echo 'Build Failed!'
+            echo 'AreaOfCircle Build Failed!'
         }
     }
 }
