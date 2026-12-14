@@ -11,7 +11,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Downloading code from GitHub'
+                echo 'Downloading project from GitHub'
                 checkout scm
             }
         }
@@ -25,19 +25,29 @@ pipeline {
 
         stage('Test') {
             steps {
-                echo 'Running JUnit tests'
+                echo 'Executing JUnit tests'
                 bat 'mvn test'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Starting SonarQube Analysis'
+
+                withSonarQubeEnv('MySonarQube') {
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=AreaOfCircle'
+                }
             }
         }
     }
 
     post {
         success {
-            echo 'AreaOfCircle Build Successful!'
+            echo 'Build and SonarQube Analysis Successful!'
         }
 
         failure {
-            echo 'AreaOfCircle Build Failed!'
+            echo 'Pipeline Failed!'
         }
     }
 }
