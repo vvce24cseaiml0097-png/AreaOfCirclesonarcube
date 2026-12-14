@@ -35,7 +35,7 @@ pipeline {
                 echo 'Starting SonarQube Analysis'
 
                 withSonarQubeEnv('MySonarQube') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=AreaOfCircle'
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar -Dsonar.projectKey=AreaOfCircle'
                 }
             }
         }
